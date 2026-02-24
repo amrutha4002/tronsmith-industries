@@ -1,0 +1,17 @@
+.footer {
+    background-color: var(--black-primary);
+    padding: 2rem 0;
+    text-align: center;
+    color: var(--grey-light);
+    font-size: 0.9rem;
+    border-top: 1px solid var(--charcoal);
+}
+
+.link {
+    color: var(--grey-light);
+    transition: color 0.3s ease;
+}
+
+.link:hover {
+    color: var(--red-accent);
+}

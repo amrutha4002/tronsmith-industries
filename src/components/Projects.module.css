@@ -1,0 +1,207 @@
+.projects {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.heading {
+  text-align: center;
+  font-size: 3rem;
+  margin-bottom: 4rem;
+  color: var(--text-primary);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+}
+
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 4rem;
+  flex-wrap: wrap;
+}
+
+.filterBtn {
+  background: transparent;
+  border: 1px solid var(--bd-grey);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.75rem 2rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.filterBtn:hover {
+  border-color: var(--bd-white);
+  color: var(--bd-white);
+}
+
+.filterBtnActive {
+  background-color: var(--primary-accent);
+  border-color: var(--primary-accent);
+  color: var(--bd-white);
+  box-shadow: 0 0 15px rgba(230, 57, 70, 0.3);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2.5rem;
+}
+
+.card {
+  position: relative;
+  height: 350px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid var(--bd-grey);
+  background: var(--surface);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.card:hover {
+  border-color: var(--primary-accent);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+.cardImage {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+  opacity: 0.7;
+  filter: grayscale(20%);
+}
+
+.card:hover .cardImage {
+  transform: scale(1.1);
+  opacity: 0.4;
+  filter: grayscale(0%);
+}
+
+.cardOverlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  padding: 2.5rem;
+  background: linear-gradient(to top,
+      rgba(10, 10, 10, 1) 0%,
+      rgba(10, 10, 10, 0.9) 25%,
+      rgba(10, 10, 10, 0.6) 50%,
+      transparent 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.cardCategory {
+  font-size: 0.75rem;
+  color: var(--primary-accent);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  display: inline-block;
+  transform: translateY(0);
+  transition: transform 0.3s ease;
+}
+
+.cardTitle {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--bd-white);
+  transform: translateY(0);
+  transition: transform 0.3s ease;
+}
+
+.cardDescription {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  opacity: 0.8;
+  max-width: 90%;
+  transform: translateY(0);
+  transition: all 0.3s ease;
+}
+
+.card:hover .cardCategory,
+.card:hover .cardTitle {
+  transform: translateY(-5px);
+}
+
+.card:hover .cardDescription {
+  opacity: 1;
+  color: var(--bd-white);
+}
+
+/* Tech accent in top right */
+.card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 60px 60px 0;
+  border-color: transparent var(--primary-accent) transparent transparent;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 2;
+}
+
+.card:hover::after {
+  opacity: 1;
+}
+
+/* Tech lines decoration */
+.card::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--primary-accent));
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.5s ease;
+  z-index: 2;
+}
+
+.card:hover::before {
+  transform: scaleX(1);
+}
+
+@media (max-width: 768px) {
+  .heading {
+    font-size: 2.5rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    height: 400px;
+  }
+}
